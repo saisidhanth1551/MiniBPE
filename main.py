@@ -1,3 +1,4 @@
+import re
 def merge_pair(l,pair):
     res=[]
     for word in l:
@@ -16,7 +17,11 @@ def merge_pair(l,pair):
 with open("data/input.txt","r") as f:
     text = f.read()
 
-l=[[bytes([i]) for i in text.encode("utf-8")]]
+chunks=re.findall(r"\S+|\s+",text)
+l=[]
+for word in chunks:
+    l.append([bytes([i]) for i in word.encode("utf-8")])
+
 merges=[]
 for _ in range(10):
     d={}
@@ -81,8 +86,12 @@ def decode(ids,reverse_vocab):
 
 
 original = input()
+chunks = re.findall(r"\S+|\s+",original)
+a=[]
 
-a = [[bytes([i]) for i in original.encode("utf-8")]]
+for word in chunks:
+    a.append([bytes([i]) for i in word.encode("utf-8")])
+
 res,ids = encode(a,merges,vocab)
 
 
