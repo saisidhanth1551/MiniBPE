@@ -1,12 +1,23 @@
 from tokenizer.core import MiniBPE
 def main():
-    choice=int(input("Enter 1 for Train or 2 for Load: "))
+    try:
+        choice=int(input("Enter 1 for Train or 2 for Load: "))
+    except ValueError:
+        print("Enter Integer 1 or 2..")
+        raise SystemExit
 
     tokenizer=MiniBPE(num_merges=10)
     if choice==1:
-        with open("data/input.txt","r",encoding="utf-8") as f:
-            text=f.read()
+        try:
+            with open("data/input.txt","r",encoding="utf-8") as f:
+                text=f.read()
+        except FileNotFoundError:
+            print("Training file does not exist..")
+            raise SystemExit
 
+        if not text.strip():
+            print("Empty text")
+            raise SystemExit
         tokenizer.train(text)
 
         tokenizer.save("tokenizer.json")
