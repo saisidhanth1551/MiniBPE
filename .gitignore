@@ -1,9 +1,25 @@
+
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+
+# Generated tokenizer
+tokenizer.json
+
+# Node.js / React
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# IDE and editor
 .vscode/
 .idea/
-.pytest_cache/
-tokenizer.json

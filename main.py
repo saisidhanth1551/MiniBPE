@@ -34,8 +34,8 @@ def main():
         raise SystemExit
 
     original=input("Enter text: ")
-    tokens,ids=tokenizer.encode(original)
-    decoded=tokenizer.decode(ids)
+    tokens,ids=tokenizer.encode(original,add_bos=True,add_eos=True)
+    decoded=tokenizer.decode(ids,skip_special_tokens=True)
     print("Original: ",original)
     print("Tokens: ",tokens)
     print("IDs: ",ids)
