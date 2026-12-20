@@ -1,8 +1,17 @@
 from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel
 from tokenizer.core import MiniBPE
+from fastapi.middleware.cors import CORSMiddleware
 
 app=FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 tokenizer = MiniBPE(num_merges=10)
 is_trained=False
